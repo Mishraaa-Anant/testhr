@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Portal — Jobs.AI</title>
+    <meta name="description"
+        content="Jobs.AI Candidate Interview Portal — Complete your 3-round interview process here." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1117;
+            --card: #181c27;
+            --border: rgba(255, 255, 255, .08);
+            --text: #e8eaf0;
+            --muted: #7a8499;
+            --blue: #3b82f6;
+            --purple: #8b5cf6;
+            --green: #22c55e;
+            --red: #ef4444;
+            --amber: #f59e0b;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* ── Anti-cheat overlay ── */
+        #anticheat-warn {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, .92);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        #anticheat-warn.show {
+            display: flex;
+        }
+
+        #anticheat-warn .warn-box {
+            background: #1a0a0a;
+            border: 2px solid var(--red);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        #anticheat-warn .warn-box h2 {
+            color: var(--red);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        #anticheat-warn .warn-box p {
+            color: #fca5a5;
+            margin-bottom: 20px;
+        }
+
+        #anticheat-warn .warn-box .warn-count {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        /* ── Screens ── */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        /* ── Login ── */
+        .login-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0c4a6e 100%);
+            padding: 40px 32px 32px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+
+        .login-header h1 {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .login-header p {
+            color: rgba(255, 255, 255, .75);
+            margin-top: 6px;
+        }
+
+        .login-body {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: .95rem;
+            font-family: inherit;
+            transition: border .2s;
+            -webkit-user-select: text !important;
+            user-select: text !important;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+
+        .btn {
+            padding: 13px 28px;
+            border-radius: 12px;
+            border: none;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity .2s, transform .1s;
+            width: 100%;
+        }
+
+        .btn:active {
+            transform: scale(.98);
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue), #1d4ed8);
+            color: #fff;
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--green), #15803d);
+            color: #fff;
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #6d28d9);
+            color: #fff;
+        }
+
+        .err-msg {
+            color: var(--red);
+            font-size: .875rem;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ── Dashboard / Rounds ── */
+        .dash-header {
+            padding: 28px 28px 0;
+        }
+
+        .dash-header h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .dash-header p {
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: .9rem;
+        }
+
+        .rounds-container {
+            padding: 24px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .round-card {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 22px;
+            display: grid;
+            grid-template-columns: 44px 1fr auto;
+            gap: 14px;
+            align-items: center;
+            transition: border-color .2s;
+        }
+
+        .round-card.available {
+            border-color: rgba(59, 130, 246, .4);
+            background: rgba(59, 130, 246, .04);
+        }
+
+        .round-card.completed {
+            border-color: rgba(34, 197, 94, .35);
+            background: rgba(34, 197, 94, .04);
+        }
+
+        .round-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .round-icon.blue {
+            background: rgba(59, 130, 246, .2);
+        }
+
+        .round-icon.purple {
+            background: rgba(139, 92, 246, .2);
+        }
+
+        .round-icon.green {
+            background: rgba(34, 197, 94, .2);
+        }
+
+        .round-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .round-info p {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .badge {
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-pending {
+            background: rgba(120, 120, 120, .15);
+            color: var(--muted);
+        }
+
+        .badge-available {
+            background: rgba(59, 130, 246, .15);
+            color: #93c5fd;
+        }
+
+        .badge-done {
+            background: rgba(34, 197, 94, .15);
+            color: #86efac;
+        }
+
+        .score-chip {
+            font-size: .8rem;
+            color: var(--green);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .round-btn {
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .9rem;
+            transition: opacity .15s;
+        }
+
+        .round-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .round-btn.blue {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .round-btn.purple {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .round-btn.green-btn {
+            background: var(--green);
+            color: #13181e;
+        }
+
+        .full-row {
+            grid-column: 1 / -1;
+        }
+
+        hr.sep {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 4px 0 16px;
+        }
+
+        /* ── MCQ ── */
+        .mcq-header {
+            padding: 28px 28px 0;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 8px;
+        }
+
+        .mcq-header h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .mcq-progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 4px;
+            margin: 12px 0 0;
+        }
+
+        .mcq-progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+            transition: width .4s;
+        }
+
+        .mcq-body {
+            padding: 20px 28px 28px;
+        }
+
+        .mcq-q-num {
+            font-size: .8rem;
+            color: var(--purple);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .mcq-question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mcq-option {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            transition: border-color .15s, background .15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mcq-option:hover {
+            border-color: var(--purple);
+            background: rgba(139, 92, 246, .06);
+        }
+
+        .mcq-option.selected {
+            border-color: var(--purple);
+            background: rgba(139, 92, 246, .12);
+        }
+
+        .mcq-option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(139, 92, 246, .15);
+            color: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+
+        .mcq-option.selected .mcq-option-letter {
+            background: var(--purple);
+            color: #fff;
+        }
+
+        .mcq-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 12px;
+        }
+
+        .mcq-nav .btn {
+            width: auto;
+            padding: 12px 28px;
+        }
+
+        .mcq-result {
+            text-align: center;
+            padding: 40px 28px;
+        }
+
+        .mcq-result .score-big {
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .mcq-result p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* ── Voice (Round 3) ── */
+        .voice-section {
+            padding: 28px;
+        }
+
+        .voice-section h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .voice-section p.sub {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-bottom: 20px;
+        }
+
+        .voice-q-card {
+            background: rgba(34, 197, 94, .06);
+            border: 1px solid rgba(34, 197, 94, .2);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .voice-q-num {
+            font-size: .8rem;
+            color: var(--green);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .voice-q-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        #mic-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--green), #15803d);
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        #mic-btn.recording {
+            animation: pulse 1.2s infinite;
+            box-shadow: 0 0 0 12px rgba(34, 197, 94, .15);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        .mic-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .mic-label {
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        #transcript-box {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            min-height: 60px;
+            font-size: .9rem;
+            color: var(--text);
+            margin: 12px 0;
+        }
+
+        .strike-bar {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .strike-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            transition: background .3s;
+        }
+
+        .strike-dot.hit {
+            background: var(--red);
+            box-shadow: 0 0 6px var(--red);
+        }
+
+        .feedback-box {
+            background: rgba(255, 255, 255, .04);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: .85rem;
+            color: var(--muted);
+            margin: 10px 0;
+            border-left: 3px solid var(--blue);
+        }
+
+        .voice-result {
+            text-align: center;
+            padding: 40px 28px;
+        }
+
+        .voice-result .result-emoji {
+            font-size: 4rem;
+        }
+
+        .voice-result h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 12px 0 8px;
+        }
+
+        .voice-result p {
+            color: var(--muted);
+        }
+
+        @media (max-width: 500px) {
+            .round-card {
+                grid-template-columns: 36px 1fr;
+            }
+
+            .badge {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════ Anti-Cheat Warning ══════════════════ -->
+    <div id="anticheat-warn">
+        <div class="warn-box">
+            <div class="warn-count" id="warn-count">⚠️</div>
+            <h2>Cheat Detected!</h2>
+            <p id="warn-msg">Tab switching detected. This has been logged. Multiple violations will disqualify you.</p>
+            <button class="btn btn-primary" style="width:auto;padding:10px 28px" onclick="closeWarn()">I
+                Understand</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════ LOGIN ══════════════════ -->
+    <div class="screen active" id="screen-login">
+        <div class="card">
+            <div class="login-header">
+                <div class="login-logo">🏢</div>
+                <h1>Interview Portal</h1>
+                <p>Sign in with the credentials from your invitation email</p>
+            </div>
+            <div class="login-body">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="inp-email" placeholder="your@email.com" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password <span style="color:var(--muted);font-size:.8rem">(from your email)</span></label>
+                    <input type="password" id="inp-password" placeholder="••••••••••" autocomplete="current-password">
+                </div>
+                <button class="btn btn-primary" id="login-btn" onclick="doLogin()">🚀 Sign In</button>
+                <div class="err-msg" id="login-err"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════ DASHBOARD ══════════════════ -->
+    <div class="screen" id="screen-dash">
+        <div class="card">
+            <div class="dash-header">
+                <h2>👋 Welcome, <span id="dash-name"></span>!</h2>
+                <p>Role: <strong id="dash-role"></strong> &nbsp;·&nbsp; Complete all 3 rounds to finish your interview.
+                </p>
+            </div>
+            <div class="rounds-container">
+
+                <!-- Round 1 -->
+                <div class="round-card" id="r1-card">
+                    <div class="round-icon blue">📹</div>
+                    <div class="round-info">
+                        <h3>Round 1 — Live Jitsi Meeting</h3>
+                        <p>Join the video call with our HR team at the scheduled time.</p>
+                    </div>
+                    <div class="badge badge-available" id="r1-badge">Scheduled</div>
+                    <div class="full-row">
+                        <a id="r1-link" href="#" target="_blank">
+                            <button class="round-btn blue" id="r1-btn">📹 Join Jitsi Meeting</button>
+                        </a>
+                        &nbsp;
+                        <button class="round-btn blue" id="r1-done-btn" onclick="markR1Done()"
+                            style="background:rgba(34,197,94,.8);margin-left:8px">
+                            ✓ Mark Meeting Done
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Round 2 -->
+                <div class="round-card" id="r2-card">
+                    <div class="round-icon purple">📝</div>
+                    <div class="round-info">
+                        <h3>Round 2 — AI MCQ Assessment</h3>
+                        <p>10 technical questions. No copy-paste. One attempt only.</p>
+                        <div class="score-chip" id="r2-score" style="display:none"></div>
+                    </div>
+                    <div class="badge badge-pending" id="r2-badge">Locked</div>
+                    <div class="full-row">
+                        <button class="round-btn purple" id="r2-btn" onclick="startMCQ()" disabled>📝 Start MCQ
+                            Test</button>
+                    </div>
+                </div>
+
+                <!-- Round 3 -->
+                <div class="round-card" id="r3-card">
+                    <div class="round-icon green">🎙️</div>
+                    <div class="round-info">
+                        <h3>Round 3 — AI Voice Interview</h3>
+                        <p>8 spoken questions. Evaluated by AI in real time.</p>
+                        <div class="score-chip" id="r3-score" style="display:none"></div>
+                    </div>
+                    <div class="badge badge-pending" id="r3-badge">Locked</div>
+                    <div class="full-row">
+                        <button class="round-btn green-btn" id="r3-btn" onclick="startVoice()" disabled>🎙️ Start Voice
+                            Interview</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════ MCQ SCREEN ══════════════════ -->
+    <div class="screen" id="screen-mcq">
+        <div class="card">
+            <div class="mcq-header">
+                <h2>📝 Round 2 — MCQ Assessment</h2>
+                <p style="color:var(--muted);font-size:.85rem;margin-top:4px">Question <span id="mcq-cur">1</span> of
+                    <span id="mcq-total">10</span>
+                </p>
+                <div class="mcq-progress-bar">
+                    <div class="mcq-progress-fill" id="mcq-progress" style="width:10%"></div>
+                </div>
+            </div>
+            <div class="mcq-body">
+                <div class="mcq-q-num" id="mcq-q-num">Question 1</div>
+                <div class="mcq-question" id="mcq-q-text"></div>
+                <div class="mcq-options" id="mcq-options"></div>
+                <div class="mcq-nav">
+                    <button class="btn btn-primary" id="mcq-prev-btn" onclick="mcqPrev()"
+                        style="background:rgba(255,255,255,.07);color:var(--text)">← Previous</button>
+                    <button class="btn btn-primary" id="mcq-next-btn" onclick="mcqNext()">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MCQ Result -->
+    <div class="screen" id="screen-mcq-result">
+        <div class="card">
+            <div class="mcq-result">
+                <div class="score-big" id="mcq-score-big" style="color:var(--purple)">—%</div>
+                <p>MCQ Completed! You may now proceed to the Voice Interview.</p>
+                <button class="btn btn-green" style="margin-top:24px;width:auto;padding:12px 32px"
+                    onclick="showDash()">Continue to Dashboard →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════ VOICE SCREEN ══════════════════ -->
+    <div class="screen" id="screen-voice">
+        <div class="card">
+            <div class="voice-section">
+                <h2>🎙️ Round 3 — AI Voice Interview</h2>
+                <p class="sub">Answer each question verbally. 3 bad answers = automatic fail.</p>
+
+                <div class="voice-q-card">
+                    <div class="voice-q-num" id="v-q-num">Question 1 of 8</div>
+                    <div class="voice-q-text" id="v-q-text">Loading question...</div>
+                </div>
+
+                <!-- Strikes -->
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                    <span style="font-size:.82rem;color:var(--muted)">Strikes:</span>
+                    <div class="strike-bar">
+                        <div class="strike-dot" id="s0"></div>
+                        <div class="strike-dot" id="s1"></div>
+                        <div class="strike-dot" id="s2"></div>
+                    </div>
+                </div>
+
+                <div id="transcript-box">Your spoken answer will appear here…</div>
+
+                <div class="mic-center">
+                    <button id="mic-btn" onclick="toggleMic()">🎤</button>
+                    <div class="mic-label" id="mic-label">Tap to speak</div>
+                </div>
+
+                <div class="feedback-box" id="feedback-box" style="display:none"></div>
+
+                <button class="btn btn-green" id="v-submit-btn" onclick="submitVoiceAnswer()" disabled
+                    style="margin-top:8px">
+                    Submit Answer →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Result -->
+    <div class="screen" id="screen-voice-result">
+        <div class="card">
+            <div class="voice-result">
+                <div class="result-emoji" id="vr-emoji">🎉</div>
+                <h3 id="vr-title">Analysis complete</h3>
+                <p id="vr-msg"></p>
+                <p style="color:var(--muted);margin-top:12px;font-size:.85rem">All rounds complete. You'll receive an
+                    email with the outcome shortly.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ══════════════════════════════════════════════════════
+        // BACKEND URL — update this to your deployed backend URL
+        // Example: 'https://your-backend.railway.app'
+        //          'https://your-backend.render.com'
+        // ══════════════════════════════════════════════════════
+        const BACKEND_URL = 'http://localhost:8000';
+
+        // ────── State ──────
+        let STATE = {
+            token: '', email: '', candidateName: '', role: '', company: '',
+            examStage: 'pending', jitsiLink: '',
+            mcqQuestions: [], mcqAnswers: {}, mcqIdx: 0,
+            voiceQuestions: [], voiceIdx: 0, voiceScores: [], voiceTranscript: [],
+            strikes: 0,
+        };
+        let recognition = null, isRecording = false;
+        let warnCount = 0;
+
+        // ────── Anti-Cheat ──────
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('paste', e => e.preventDefault());
+        document.addEventListener('selectstart', e => {
+            if (e.target.tagName === 'INPUT') return;
+            e.preventDefault();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.target.tagName === 'INPUT') return;
+            const blocked = ['c', 'v', 'x', 'u', 's', 'a'];
+            if ((e.ctrlKey || e.metaKey) && blocked.includes(e.key.toLowerCase())) {
+                e.preventDefault();
+                triggerWarn('Keyboard shortcut blocked.');
+            }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && STATE.examStage !== 'pending' && STATE.examStage !== 'round1') {
+                warnCount++;
+                triggerWarn(`Tab-switch detected (${warnCount}). This is logged.`);
+            }
+        });
+
+        function triggerWarn(msg) {
+            document.getElementById('warn-msg').textContent = msg;
+            document.getElementById('warn-count').textContent = `⚠️ Warning ${warnCount}`;
+            document.getElementById('anticheat-warn').classList.add('show');
+        }
+        function closeWarn() {
+            document.getElementById('anticheat-warn').classList.remove('show');
+        }
+
+        // ────── Routing ──────
+        function show(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // ────── Init: read token from URL ──────
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(location.search);
+            STATE.token = params.get('token') || '';
+            if (!STATE.token) {
+                document.getElementById('login-err').textContent = 'No interview token found. Please use the link from your email.';
+            }
+        });
+
+        // ────── Login ──────
+        async function doLogin() {
+            const email = document.getElementById('inp-email').value.trim();
+            const password = document.getElementById('inp-password').value;
+            const errEl = document.getElementById('login-err');
+            const btn = document.getElementById('login-btn');
+            errEl.textContent = '';
+
+            if (!email || !password) { errEl.textContent = 'Please enter email and password.'; return; }
+            if (!STATE.token) { errEl.textContent = 'Missing interview token. Use the link from your email.'; return; }
+
+            btn.disabled = true;
+            btn.textContent = 'Signing in…';
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/portal-login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, token: STATE.token })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Login failed');
+
+                STATE.email = data.email;
+                STATE.candidateName = data.candidate_name;
+                STATE.role = data.role;
+                STATE.company = data.company;
+                STATE.examStage = data.exam_stage;
+                STATE.jitsiLink = data.jitsi_link;
+
+                renderDashboard(data);
+                show('screen-dash');
+            } catch (e) {
+                errEl.textContent = e.message;
+                btn.disabled = false;
+                btn.textContent = '🚀 Sign In';
+            }
+        }
+
+        // ────── Dashboard ──────
+        function renderDashboard(data) {
+            document.getElementById('dash-name').textContent = data.candidate_name;
+            document.getElementById('dash-role').textContent = data.role;
+
+            const stage = data.exam_stage;
+
+            const r1Link = document.getElementById('r1-link');
+            if (data.jitsi_link) r1Link.href = data.jitsi_link;
+            else r1Link.style.display = 'none';
+
+            if (['round2', 'round3', 'completed'].includes(stage)) {
+                setRoundDone('r1');
+                document.getElementById('r1-done-btn').style.display = 'none';
+            }
+
+            if (['round2', 'round3', 'completed'].includes(stage)) {
+                unlockRound('r2');
+            }
+            if (['round3', 'completed'].includes(stage)) {
+                setRoundDone('r2');
+                const pct = data.mcq_score_pct || 0;
+                const sc2 = document.getElementById('r2-score');
+                sc2.textContent = `Score: ${pct.toFixed(1)}%`;
+                sc2.style.display = 'block';
+            }
+
+            if (stage === 'round3') {
+                unlockRound('r3');
+            }
+            if (stage === 'completed') {
+                setRoundDone('r3');
+                const sc3 = document.getElementById('r3-score');
+                sc3.textContent = `Score: ${(data.voice_score || 0).toFixed(1)}/10`;
+                sc3.style.display = 'block';
+                unlockRound('r3');
+            }
+        }
+
+        function setRoundDone(r) {
+            const card = document.getElementById(`${r}-card`);
+            card.className = 'round-card completed';
+            const badge = document.getElementById(`${r}-badge`);
+            badge.className = 'badge badge-done';
+            badge.textContent = '✓ Done';
+            const btn = document.getElementById(`${r}-btn`);
+            if (btn) btn.disabled = true;
+        }
+
+        function unlockRound(r) {
+            const card = document.getElementById(`${r}-card`);
+            card.className = 'round-card available';
+            const badge = document.getElementById(`${r}-badge`);
+            badge.className = 'badge badge-available';
+            badge.textContent = 'Available';
+            const btn = document.getElementById(`${r}-btn`);
+            if (btn) btn.disabled = false;
+        }
+
+        function markR1Done() {
+            STATE.examStage = 'round2';
+            setRoundDone('r1');
+            unlockRound('r2');
+            document.getElementById('r1-done-btn').style.display = 'none';
+            document.getElementById('r2-badge').textContent = 'Available';
+        }
+
+        function showDash() {
+            show('screen-dash');
+            if (STATE.examStage === 'completed' || STATE.examStage === 'round3') {
+                setRoundDone('r2');
+                unlockRound('r3');
+            }
+        }
+
+        // ────── MCQ — Round 2 ──────
+        async function startMCQ() {
+            show('screen-mcq');
+            document.getElementById('mcq-next-btn').disabled = true;
+            document.getElementById('mcq-next-btn').textContent = 'Loading…';
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/mcq/start/${STATE.token}`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Failed to load MCQ');
+
+                STATE.mcqQuestions = data.questions;
+                STATE.mcqAnswers = {};
+                STATE.mcqIdx = 0;
+                STATE.examStage = 'round2';
+
+                document.getElementById('mcq-total').textContent = data.questions.length;
+                document.getElementById('mcq-next-btn').disabled = false;
+                document.getElementById('mcq-next-btn').textContent = 'Next →';
+                renderMCQQuestion();
+            } catch (e) {
+                alert('Error loading MCQ: ' + e.message);
+                show('screen-dash');
+            }
+        }
+
+        function renderMCQQuestion() {
+            const q = STATE.mcqQuestions[STATE.mcqIdx];
+            const total = STATE.mcqQuestions.length;
+            const cur = STATE.mcqIdx + 1;
+
+            document.getElementById('mcq-cur').textContent = cur;
+            document.getElementById('mcq-q-num').textContent = `Question ${cur}`;
+            document.getElementById('mcq-q-text').textContent = q.question;
+            document.getElementById('mcq-progress').style.width = `${(cur / total) * 100}%`;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const opts = document.getElementById('mcq-options');
+            opts.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = 'mcq-option' + (STATE.mcqAnswers[q.id] === i ? ' selected' : '');
+                div.onclick = () => selectOption(q.id, i, div);
+                div.innerHTML = `
+        <div class="mcq-option-letter">${letters[i]}</div>
+        <span>${opt}</span>
+      `;
+                opts.appendChild(div);
+            });
+
+            document.getElementById('mcq-prev-btn').style.visibility = STATE.mcqIdx === 0 ? 'hidden' : 'visible';
+            const isLast = STATE.mcqIdx === total - 1;
+            document.getElementById('mcq-next-btn').textContent = isLast ? '✅ Submit Test' : 'Next →';
+        }
+
+        function selectOption(qId, optIdx, el) {
+            STATE.mcqAnswers[qId] = optIdx;
+            document.querySelectorAll('.mcq-option').forEach(d => d.classList.remove('selected'));
+            el.classList.add('selected');
+            el.querySelector('.mcq-option-letter').style.background = 'var(--purple)';
+            el.querySelector('.mcq-option-letter').style.color = '#fff';
+        }
+
+        function mcqPrev() {
+            if (STATE.mcqIdx > 0) { STATE.mcqIdx--; renderMCQQuestion(); }
+        }
+
+        async function mcqNext() {
+            const isLast = STATE.mcqIdx === STATE.mcqQuestions.length - 1;
+            if (!isLast) {
+                STATE.mcqIdx++;
+                renderMCQQuestion();
+                return;
+            }
+
+            const btn = document.getElementById('mcq-next-btn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting…';
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/mcq/submit/${STATE.token}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ answers: STATE.mcqAnswers })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Submission failed');
+
+                const pct = data.mcq_score_pct || 0;
+                document.getElementById('mcq-score-big').textContent = `${pct.toFixed(1)}%`;
+                document.getElementById('mcq-score-big').style.color = pct >= 50 ? 'var(--green)' : 'var(--red)';
+
+                STATE.examStage = 'round3';
+                show('screen-mcq-result');
+            } catch (e) {
+                alert('Submit error: ' + e.message);
+                btn.disabled = false;
+                btn.textContent = '✅ Submit Test';
+            }
+        }
+
+        // ────── Voice — Round 3 ──────
+        async function startVoice() {
+            show('screen-voice');
+            document.getElementById('v-submit-btn').disabled = true;
+            document.getElementById('v-submit-btn').textContent = 'Loading…';
+            document.getElementById('v-q-text').textContent = 'Generating questions…';
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/start/${STATE.token}`, { method: 'POST' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || 'Failed to start voice interview');
+
+                STATE.voiceQuestions = data.questions;
+                STATE.voiceIdx = 0;
+                STATE.voiceScores = [];
+                STATE.voiceTranscript = [];
+                STATE.strikes = 0;
+
+                renderVoiceQuestion();
+                document.getElementById('v-submit-btn').disabled = false;
+                document.getElementById('v-submit-btn').textContent = 'Submit Answer →';
+            } catch (e) {
+                alert('Error: ' + e.message);
+                show('screen-dash');
+            }
+        }
+
+        function renderVoiceQuestion() {
+            const q = STATE.voiceQuestions[STATE.voiceIdx];
+            document.getElementById('v-q-num').textContent = `Question ${STATE.voiceIdx + 1} of ${STATE.voiceQuestions.length}`;
+            document.getElementById('v-q-text').textContent = typeof q === 'string' ? q : (q.question || q);
+            document.getElementById('transcript-box').textContent = 'Your spoken answer will appear here…';
+            document.getElementById('feedback-box').style.display = 'none';
+            document.getElementById('v-submit-btn').disabled = false;
+            if (isRecording) toggleMic();
+        }
+
+        // ── Web Speech API ──
+        function toggleMic() {
+            if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+                alert('Your browser does not support voice recognition. Please use Chrome.');
+                return;
+            }
+            if (isRecording) {
+                recognition.stop();
+                return;
+            }
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SR();
+            recognition.lang = 'en-US';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                isRecording = true;
+                document.getElementById('mic-btn').classList.add('recording');
+                document.getElementById('mic-btn').textContent = '⏹';
+                document.getElementById('mic-label').textContent = 'Recording… tap to stop';
+            };
+            recognition.onresult = (e) => {
+                let transcript = '';
+                for (let i = e.resultIndex; i < e.results.length; i++) {
+                    transcript += e.results[i][0].transcript;
+                }
+                document.getElementById('transcript-box').textContent = transcript;
+            };
+            recognition.onend = () => {
+                isRecording = false;
+                document.getElementById('mic-btn').classList.remove('recording');
+                document.getElementById('mic-btn').textContent = '🎤';
+                document.getElementById('mic-label').textContent = 'Tap to speak again';
+            };
+            recognition.onerror = (e) => {
+                isRecording = false;
+                document.getElementById('mic-btn').classList.remove('recording');
+                document.getElementById('mic-btn').textContent = '🎤';
+            };
+            recognition.start();
+        }
+
+        async function submitVoiceAnswer() {
+            const answer = document.getElementById('transcript-box').textContent.trim();
+            if (!answer || answer === 'Your spoken answer will appear here…') {
+                alert('Please record your answer first.'); return;
+            }
+            const btn = document.getElementById('v-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Evaluating…';
+            if (isRecording) toggleMic();
+
+            const q = STATE.voiceQuestions[STATE.voiceIdx];
+            const questionText = typeof q === 'string' ? q : (q.question || q);
+
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/answer/${STATE.token}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question_id: STATE.voiceIdx, question: questionText, answer, ideal_points: [] })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail);
+
+                const score = data.score || 0;
+                STATE.voiceScores.push(score);
+                STATE.voiceTranscript.push({ question: questionText, answer, score });
+
+                if (data.is_strike) {
+                    STATE.strikes++;
+                    const dot = document.getElementById(`s${STATE.strikes - 1}`);
+                    if (dot) { dot.classList.add('hit'); }
+                }
+
+                const fb = document.getElementById('feedback-box');
+                fb.style.display = 'block';
+                fb.textContent = data.feedback || 'Answer recorded.';
+
+                if (STATE.strikes >= 3) {
+                    await completeVoice(false);
+                    return;
+                }
+
+                if (STATE.voiceIdx < STATE.voiceQuestions.length - 1) {
+                    STATE.voiceIdx++;
+                    setTimeout(() => renderVoiceQuestion(), 1500);
+                    btn.textContent = 'Next Question…';
+                } else {
+                    await completeVoice();
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+                btn.disabled = false;
+                btn.textContent = 'Submit Answer →';
+            }
+        }
+
+        async function completeVoice() {
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/interview/complete/${STATE.token}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ scores: STATE.voiceScores, transcript: STATE.voiceTranscript })
+                });
+                const data = await res.json();
+
+                document.getElementById('vr-emoji').textContent = data.passed ? '🎉' : '😔';
+                document.getElementById('vr-title').textContent = data.passed ? 'Voice Interview Passed!' : 'Voice Interview Complete';
+                document.getElementById('vr-msg').textContent =
+                    `Score: ${data.average_score}/10. ${data.message}`;
+
+                STATE.examStage = 'completed';
+                show('screen-voice-result');
+            } catch (e) {
+                alert('Completion error: ' + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>
