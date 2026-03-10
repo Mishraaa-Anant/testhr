@@ -3,31 +3,34 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>Interview Portal — Jobs.AI</title>
-    <meta name="description"
-        content="Jobs.AI Candidate Interview Portal — Complete your 3-round interview process here." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Jobs.AI Candidate Interview Portal — Complete your 3-round interview process." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
         :root {
-            --bg: #0f1117;
-            --card: #181c27;
-            --border: rgba(255, 255, 255, .08);
-            --text: #e8eaf0;
-            --muted: #7a8499;
+            --bg: #060b18;
+            --surface: #0d1526;
+            --card: #111827;
+            --border: rgba(255, 255, 255, .07);
+            --text: #e2e8f5;
+            --muted: #64748b;
             --blue: #3b82f6;
+            --blue-glow: rgba(59, 130, 246, .25);
             --purple: #8b5cf6;
             --green: #22c55e;
             --red: #ef4444;
             --amber: #f59e0b;
-            --radius: 16px;
+            --grad: linear-gradient(135deg, #1e40af, #7c3aed);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+            padding: 0
         }
 
         body {
@@ -38,135 +41,231 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 20px
         }
 
-        /* ── Anti-cheat overlay ── */
+        /* Anti-cheat */
         #anticheat-warn {
             display: none;
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(0, 0, 0, .92);
+            background: rgba(0, 0, 0, .96);
             align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 16px;
+            justify-content: center
         }
 
         #anticheat-warn.show {
-            display: flex;
+            display: flex
         }
 
-        #anticheat-warn .warn-box {
-            background: #1a0a0a;
+        .warn-box {
+            background: #120808;
             border: 2px solid var(--red);
             border-radius: 20px;
             padding: 40px;
             max-width: 420px;
-            text-align: center;
+            text-align: center
         }
 
-        #anticheat-warn .warn-box h2 {
+        .warn-box .warn-icon {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 12px
+        }
+
+        .warn-box h2 {
             color: var(--red);
             font-size: 1.4rem;
-            margin-bottom: 12px;
+            margin-bottom: 10px
         }
 
-        #anticheat-warn .warn-box p {
+        .warn-box p {
             color: #fca5a5;
             margin-bottom: 20px;
+            font-size: .9rem
         }
 
-        #anticheat-warn .warn-box .warn-count {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--red);
-        }
-
-        /* ── Screens ── */
+        /* Screens */
         .screen {
             display: none;
             width: 100%;
-            max-width: 680px;
+            animation: fadeUp .35s ease
         }
 
         .screen.active {
-            display: block;
+            display: block
         }
 
-        /* ── Card ── */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* ═══ LOGIN SCREEN ═══ */
+        .login-shell {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 560px;
+            max-width: 880px;
+            margin: auto;
+            border-radius: 24px;
             overflow: hidden;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, .5)
         }
 
-        /* ── Login ── */
-        .login-header {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0c4a6e 100%);
-            padding: 40px 32px 32px;
-            text-align: center;
+        .login-left {
+            background: var(--grad);
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
         }
 
-        .login-logo {
-            font-size: 3rem;
-            margin-bottom: 8px;
+        .login-left .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px
         }
 
-        .login-header h1 {
-            color: #fff;
-            font-size: 1.6rem;
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, .15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
             font-weight: 800;
+            color: #fff
         }
 
-        .login-header p {
-            color: rgba(255, 255, 255, .75);
-            margin-top: 6px;
+        .login-tagline h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.3;
+            margin-bottom: 12px
         }
 
-        .login-body {
-            padding: 32px;
+        .login-tagline p {
+            color: rgba(255, 255, 255, .7);
+            font-size: .9rem;
+            line-height: 1.6
+        }
+
+        .login-steps {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .step-text {
+            font-size: .83rem;
+            color: rgba(255, 255, 255, .85);
+            font-weight: 500
+        }
+
+        .login-left-footer {
+            font-size: .72rem;
+            color: rgba(255, 255, 255, .4);
+            margin-top: auto;
+            padding-top: 24px
+        }
+
+        .login-right {
+            background: var(--card);
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .login-right h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px
+        }
+
+        .login-right .sub {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 32px
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px
         }
 
         .form-group label {
             display: block;
+            font-size: .8rem;
+            font-weight: 600;
             color: var(--muted);
-            font-size: .85rem;
             margin-bottom: 6px;
-            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: .5px
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, .05);
-            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .04);
+            border: 1.5px solid var(--border);
             border-radius: 10px;
+            padding: 12px 14px;
             color: var(--text);
-            font-size: .95rem;
             font-family: inherit;
-            transition: border .2s;
-            -webkit-user-select: text !important;
-            user-select: text !important;
+            font-size: .95rem;
+            outline: none;
+            transition: border .2s, box-shadow .2s
         }
 
         .form-group input:focus {
-            outline: none;
             border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-glow)
         }
 
-        .password-wrap {
-            position: relative;
+        .pw-wrap {
+            position: relative
         }
 
-        .password-wrap input {
-            padding-right: 44px;
+        .pw-wrap input {
+            padding-right: 44px
         }
 
         .toggle-pw {
@@ -176,606 +275,850 @@
             transform: translateY(-50%);
             background: none;
             border: none;
-            cursor: pointer;
             color: var(--muted);
-            font-size: 1.1rem;
-            padding: 4px;
-            line-height: 1;
-            transition: color .2s;
+            cursor: pointer;
+            font-size: .95rem;
+            padding: 4px
         }
 
         .toggle-pw:hover {
-            color: var(--text);
+            color: var(--text)
         }
 
-        .btn {
-            padding: 13px 28px;
-            border-radius: 12px;
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: var(--grad);
             border: none;
-            font-family: inherit;
-            font-size: .95rem;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
-            transition: opacity .2s, transform .1s;
-            width: 100%;
+            transition: opacity .2s, transform .15s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px
         }
 
-        .btn:active {
-            transform: scale(.98);
+        .btn-login:hover {
+            opacity: .92;
+            transform: translateY(-1px)
         }
 
-        .btn:disabled {
+        .btn-login:disabled {
             opacity: .5;
             cursor: not-allowed;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--blue), #1d4ed8);
-            color: #fff;
-        }
-
-        .btn-green {
-            background: linear-gradient(135deg, var(--green), #15803d);
-            color: #fff;
-        }
-
-        .btn-purple {
-            background: linear-gradient(135deg, var(--purple), #6d28d9);
-            color: #fff;
+            transform: none
         }
 
         .err-msg {
-            color: var(--red);
-            font-size: .875rem;
             margin-top: 12px;
-            text-align: center;
+            color: var(--red);
+            font-size: .84rem;
+            min-height: 20px;
+            background: rgba(239, 68, 68, .08);
+            border-left: 3px solid var(--red);
+            padding: 8px 12px;
+            border-radius: 0 8px 8px 0;
+            display: none
         }
 
-        /* ── Dashboard / Rounds ── */
-        .dash-header {
-            padding: 28px 28px 0;
+        .err-msg.show {
+            display: block
         }
 
-        .dash-header h2 {
-            font-size: 1.4rem;
-            font-weight: 800;
+        @media(max-width:640px) {
+            .login-shell {
+                grid-template-columns: 1fr
+            }
+
+            .login-left {
+                display: none
+            }
         }
 
-        .dash-header p {
+        /* ═══ DASHBOARD ═══ */
+        .dash-shell {
+            max-width: 720px;
+            margin: auto
+        }
+
+        .dash-topbar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        .dash-topbar .welcome h2 {
+            font-size: 1.15rem;
+            font-weight: 800
+        }
+
+        .dash-topbar .welcome p {
+            font-size: .83rem;
             color: var(--muted);
-            margin-top: 4px;
-            font-size: .9rem;
+            margin-top: 2px
         }
 
-        .rounds-container {
-            padding: 24px 28px 28px;
+        .dash-topbar .user-chip {
+            background: rgba(59, 130, 246, .1);
+            border: 1px solid rgba(59, 130, 246, .2);
+            border-radius: 50px;
+            padding: 6px 14px;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--blue);
+            white-space: nowrap
+        }
+
+        .progress-track {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 20px
+        }
+
+        .progress-track .pt-label {
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--muted);
+            margin-bottom: 12px
+        }
+
+        .pt-steps {
+            display: flex;
+            align-items: center;
+            gap: 0
+        }
+
+        .pt-step {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            align-items: center;
+            gap: 6px;
+            flex: 1
+        }
+
+        .pt-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .8rem;
+            font-weight: 700;
+            transition: all .3s;
+            background: var(--surface)
+        }
+
+        .pt-step.done .pt-circle {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff
+        }
+
+        .pt-step.active .pt-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, .2)
+        }
+
+        .pt-step-label {
+            font-size: .7rem;
+            color: var(--muted);
+            text-align: center;
+            font-weight: 600
+        }
+
+        .pt-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            transition: background .3s
+        }
+
+        .pt-line.done {
+            background: var(--green)
+        }
+
+        .rounds-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
         }
 
         .round-card {
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
             padding: 20px 22px;
-            display: grid;
-            grid-template-columns: 44px 1fr auto;
-            gap: 14px;
-            align-items: center;
-            transition: border-color .2s;
+            transition: border .2s, box-shadow .2s
         }
 
         .round-card.available {
-            border-color: rgba(59, 130, 246, .4);
-            background: rgba(59, 130, 246, .04);
+            border-color: rgba(59, 130, 246, .3);
+            box-shadow: 0 0 0 1px rgba(59, 130, 246, .08)
         }
 
         .round-card.completed {
-            border-color: rgba(34, 197, 94, .35);
-            background: rgba(34, 197, 94, .04);
+            border-color: rgba(34, 197, 94, .2);
+            background: rgba(34, 197, 94, .03)
         }
 
-        .round-icon {
+        .round-card-top {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .round-icon-wrap {
             width: 44px;
             height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
+            flex-shrink: 0
         }
 
-        .round-icon.blue {
-            background: rgba(59, 130, 246, .2);
+        .ri-blue {
+            background: rgba(59, 130, 246, .12);
+            color: var(--blue)
         }
 
-        .round-icon.purple {
-            background: rgba(139, 92, 246, .2);
+        .ri-purple {
+            background: rgba(139, 92, 246, .12);
+            color: var(--purple)
         }
 
-        .round-icon.green {
-            background: rgba(34, 197, 94, .2);
+        .ri-green {
+            background: rgba(34, 197, 94, .12);
+            color: var(--green)
+        }
+
+        .round-info {
+            flex: 1
         }
 
         .round-info h3 {
-            font-size: 1rem;
+            font-size: .95rem;
             font-weight: 700;
+            margin-bottom: 3px
         }
 
         .round-info p {
-            font-size: .82rem;
-            color: var(--muted);
-            margin-top: 2px;
+            font-size: .8rem;
+            color: var(--muted)
         }
 
-        .badge {
-            font-size: .75rem;
+        .round-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: .72rem;
             font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            white-space: nowrap;
+            white-space: nowrap
         }
 
-        .badge-pending {
-            background: rgba(120, 120, 120, .15);
-            color: var(--muted);
+        .badge-locked {
+            background: rgba(100, 116, 139, .1);
+            color: var(--muted)
         }
 
-        .badge-available {
-            background: rgba(59, 130, 246, .15);
-            color: #93c5fd;
+        .badge-avail {
+            background: rgba(59, 130, 246, .12);
+            color: var(--blue)
         }
 
         .badge-done {
-            background: rgba(34, 197, 94, .15);
-            color: #86efac;
+            background: rgba(34, 197, 94, .12);
+            color: var(--green)
         }
 
-        .score-chip {
-            font-size: .8rem;
+        .round-score {
+            font-size: .78rem;
             color: var(--green);
             font-weight: 600;
-            margin-top: 4px;
+            margin-top: 2px
         }
 
-        .round-btn {
+        .round-actions {
             margin-top: 14px;
-            padding: 10px 22px;
-            border-radius: 10px;
+            display: flex;
+            gap: 10px
+        }
+
+        .btn {
             border: none;
+            border-radius: 10px;
             font-family: inherit;
             font-weight: 700;
             cursor: pointer;
-            font-size: .9rem;
-            transition: opacity .15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            font-size: .875rem;
+            transition: all .2s
         }
 
-        .round-btn:disabled {
+        .btn:disabled {
             opacity: .4;
-            cursor: not-allowed;
+            cursor: not-allowed
         }
 
-        .round-btn.blue {
+        .btn-blue {
             background: var(--blue);
-            color: #fff;
+            color: #fff
         }
 
-        .round-btn.purple {
+        .btn-blue:not(:disabled):hover {
+            background: #2563eb
+        }
+
+        .btn-purple {
             background: var(--purple);
-            color: #fff;
+            color: #fff
         }
 
-        .round-btn.green-btn {
+        .btn-purple:not(:disabled):hover {
+            background: #7c3aed
+        }
+
+        .btn-green {
             background: var(--green);
-            color: #13181e;
+            color: #fff
         }
 
-        .full-row {
-            grid-column: 1 / -1;
+        .btn-green:not(:disabled):hover {
+            background: #16a34a
         }
 
-        hr.sep {
-            border: none;
-            border-top: 1px solid var(--border);
-            margin: 4px 0 16px;
+        .btn-ghost {
+            background: rgba(255, 255, 255, .06);
+            color: var(--text)
         }
 
-        /* ── MCQ ── */
-        .mcq-header {
-            padding: 28px 28px 0;
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .1)
+        }
+
+        /* ═══ MCQ ═══ */
+        .mcq-shell {
+            max-width: 680px;
+            margin: auto
+        }
+
+        .mcq-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .mcq-top {
+            padding: 22px 28px;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px
         }
 
-        .mcq-header h2 {
-            font-size: 1.3rem;
-            font-weight: 800;
+        .mcq-top h2 {
+            font-size: 1rem;
+            font-weight: 800
         }
 
-        .mcq-progress-bar {
-            height: 4px;
-            background: rgba(255, 255, 255, .1);
-            border-radius: 4px;
-            margin: 12px 0 0;
+        .mcq-counter {
+            font-size: .82rem;
+            color: var(--muted);
+            background: rgba(255, 255, 255, .05);
+            padding: 5px 12px;
+            border-radius: 50px
         }
 
-        .mcq-progress-fill {
+        .mcq-prog {
+            height: 3px;
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .mcq-prog-fill {
             height: 100%;
-            border-radius: 4px;
-            background: linear-gradient(90deg, var(--purple), var(--blue));
-            transition: width .4s;
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            transition: width .4s
         }
 
         .mcq-body {
-            padding: 20px 28px 28px;
+            padding: 28px
         }
 
-        .mcq-q-num {
-            font-size: .8rem;
-            color: var(--purple);
+        .mcq-q-label {
+            font-size: .75rem;
             font-weight: 700;
-            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--purple);
+            margin-bottom: 10px
         }
 
-        .mcq-question {
+        .mcq-q-text {
             font-size: 1.05rem;
             font-weight: 600;
-            margin-bottom: 18px;
-            line-height: 1.5;
+            line-height: 1.55;
+            margin-bottom: 22px
         }
 
         .mcq-options {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-bottom: 24px
         }
 
-        .mcq-option {
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border);
-            cursor: pointer;
-            transition: border-color .15s, background .15s;
+        .mcq-opt {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
+            padding: 13px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all .2s
         }
 
-        .mcq-option:hover {
+        .mcq-opt:hover {
+            border-color: rgba(139, 92, 246, .4);
+            background: rgba(139, 92, 246, .05)
+        }
+
+        .mcq-opt.selected {
             border-color: var(--purple);
-            background: rgba(139, 92, 246, .06);
+            background: rgba(139, 92, 246, .1)
         }
 
-        .mcq-option.selected {
-            border-color: var(--purple);
-            background: rgba(139, 92, 246, .12);
-        }
-
-        .mcq-option-letter {
+        .opt-letter {
             width: 28px;
             height: 28px;
             border-radius: 8px;
-            background: rgba(139, 92, 246, .15);
-            color: var(--purple);
+            background: rgba(255, 255, 255, .06);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: .78rem;
             font-weight: 700;
-            font-size: .85rem;
             flex-shrink: 0;
+            transition: all .2s
         }
 
-        .mcq-option.selected .mcq-option-letter {
+        .mcq-opt.selected .opt-letter {
             background: var(--purple);
-            color: #fff;
+            color: #fff
+        }
+
+        .opt-text {
+            font-size: .9rem
         }
 
         .mcq-nav {
             display: flex;
             justify-content: space-between;
-            margin-top: 24px;
-            gap: 12px;
+            gap: 12px
         }
 
-        .mcq-nav .btn {
-            width: auto;
-            padding: 12px 28px;
-        }
-
-        .mcq-result {
+        /* MCQ Result */
+        .result-center {
             text-align: center;
-            padding: 40px 28px;
+            padding: 48px 28px
         }
 
-        .mcq-result .score-big {
-            font-size: 4rem;
+        .score-ring {
+            font-size: 3.5rem;
             font-weight: 800;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
         }
 
-        .mcq-result p {
+        .result-center p {
             color: var(--muted);
-            margin-top: 8px;
+            margin: 8px 0 24px
         }
 
-        /* ── Voice (Round 3) ── */
-        .voice-section {
-            padding: 28px;
+        /* ═══ VOICE ═══ */
+        .voice-shell {
+            max-width: 640px;
+            margin: auto
         }
 
-        .voice-section h2 {
-            font-size: 1.3rem;
-            font-weight: 800;
-            margin-bottom: 4px;
+        .voice-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px
         }
 
-        .voice-section p.sub {
-            color: var(--muted);
-            font-size: .88rem;
-            margin-bottom: 20px;
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px
         }
 
-        .voice-q-card {
-            background: rgba(34, 197, 94, .06);
-            border: 1px solid rgba(34, 197, 94, .2);
-            border-radius: 12px;
-            padding: 18px 20px;
-            margin-bottom: 16px;
+        .voice-header h2 {
+            font-size: 1rem;
+            font-weight: 800
         }
 
-        .voice-q-num {
-            font-size: .8rem;
-            color: var(--green);
+        .v-q-tag {
+            font-size: .72rem;
             font-weight: 700;
-            margin-bottom: 6px;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 6px
         }
 
-        .voice-q-text {
+        .v-q-text {
+            background: rgba(34, 197, 94, .06);
+            border: 1px solid rgba(34, 197, 94, .15);
+            border-radius: 12px;
+            padding: 16px 18px;
             font-size: 1rem;
             font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 18px
         }
 
-        #mic-btn {
-            width: 80px;
-            height: 80px;
+        .strikes-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+        .strikes-label {
+            font-size: .78rem;
+            color: var(--muted)
+        }
+
+        .strike-dots {
+            display: flex;
+            gap: 6px
+        }
+
+        .sdot {
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, var(--green), #15803d);
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer;
-            box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
-            transition: transform .15s, box-shadow .15s;
+            background: rgba(255, 255, 255, .1);
+            transition: all .3s
         }
 
-        #mic-btn.recording {
-            animation: pulse 1.2s infinite;
-            box-shadow: 0 0 0 12px rgba(34, 197, 94, .15);
+        .sdot.hit {
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red)
         }
 
-        @keyframes pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4);
-            }
+        .transcript-box {
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            min-height: 64px;
+            font-size: .9rem;
+            color: var(--text);
+            margin-bottom: 14px;
+            font-style: italic;
+            color: var(--muted)
+        }
 
-            70% {
-                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-            }
+        .transcript-box.has-text {
+            font-style: normal;
+            color: var(--text)
         }
 
         .mic-center {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            margin: 20px 0;
+            gap: 10px;
+            margin: 16px 0
+        }
+
+        #mic-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--green), #15803d);
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: transform .15s;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, .4)
+        }
+
+        #mic-btn.recording {
+            animation: micpulse 1.2s infinite
+        }
+
+        @keyframes micpulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, .4)
+            }
+
+            70% {
+                box-shadow: 0 0 0 18px rgba(34, 197, 94, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0)
+            }
         }
 
         .mic-label {
-            font-size: .85rem;
-            color: var(--muted);
-        }
-
-        #transcript-box {
-            background: rgba(255, 255, 255, .04);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px;
-            min-height: 60px;
-            font-size: .9rem;
-            color: var(--text);
-            margin: 12px 0;
-        }
-
-        .strike-bar {
-            display: flex;
-            gap: 8px;
-            margin: 12px 0;
-        }
-
-        .strike-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, .1);
-            transition: background .3s;
-        }
-
-        .strike-dot.hit {
-            background: var(--red);
-            box-shadow: 0 0 6px var(--red);
+            font-size: .8rem;
+            color: var(--muted)
         }
 
         .feedback-box {
-            background: rgba(255, 255, 255, .04);
-            border-radius: 10px;
+            background: rgba(59, 130, 246, .07);
+            border-left: 3px solid var(--blue);
+            border-radius: 0 10px 10px 0;
             padding: 12px 16px;
             font-size: .85rem;
             color: var(--muted);
-            margin: 10px 0;
-            border-left: 3px solid var(--blue);
+            margin-bottom: 14px;
+            display: none
         }
 
         .voice-result {
             text-align: center;
-            padding: 40px 28px;
+            padding: 40px 28px
         }
 
-        .voice-result .result-emoji {
-            font-size: 4rem;
+        .vr-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px
         }
 
-        .voice-result h3 {
-            font-size: 1.5rem;
+        .vr-icon.pass {
+            color: var(--green)
+        }
+
+        .vr-icon.fail {
+            color: var(--red)
+        }
+
+        .vr-title {
+            font-size: 1.4rem;
             font-weight: 800;
-            margin: 12px 0 8px;
+            margin-bottom: 8px
         }
 
-        .voice-result p {
+        .vr-msg {
             color: var(--muted);
-        }
-
-        @media (max-width: 500px) {
-            .round-card {
-                grid-template-columns: 36px 1fr;
-            }
-
-            .badge {
-                display: none;
-            }
+            font-size: .9rem
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ══════════════════ Anti-Cheat Warning ══════════════════ -->
+    <!-- Anti-cheat overlay -->
     <div id="anticheat-warn">
         <div class="warn-box">
-            <div class="warn-count" id="warn-count">⚠️</div>
-            <h2>Cheat Detected!</h2>
-            <p id="warn-msg">Tab switching detected. This has been logged. Multiple violations will disqualify you.</p>
-            <button class="btn btn-primary" style="width:auto;padding:10px 28px" onclick="closeWarn()">I
+            <div class="warn-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2>Integrity Alert</h2>
+            <p id="warn-msg">Tab switching detected. This has been logged. Multiple violations will result in
+                disqualification.</p>
+            <button class="btn btn-ghost" style="width:auto;padding:10px 28px;margin:auto" onclick="closeWarn()">I
                 Understand</button>
         </div>
     </div>
 
-    <!-- ══════════════════ LOGIN ══════════════════ -->
+    <!-- ══════════ LOGIN ══════════ -->
     <div class="screen active" id="screen-login">
-        <div class="card">
-            <div class="login-header">
-                <div class="login-logo">🏢</div>
-                <h1>Interview Portal</h1>
-                <p>Sign in with the credentials from your invitation email</p>
-            </div>
-            <div class="login-body">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="inp-email" placeholder="your@email.com" autocomplete="username">
+        <div class="login-shell">
+            <div class="login-left">
+                <div class="brand">
+                    <div class="brand-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div class="brand-name">Jobs.AI</div>
                 </div>
-                <div class="form-group">
-                    <label>Password <span style="color:var(--muted);font-size:.8rem">(from your email)</span></label>
-                    <div class="password-wrap">
-                        <input type="password" id="inp-password" placeholder="••••••••••"
-                            autocomplete="current-password">
-                        <button type="button" class="toggle-pw" id="toggle-pw-btn" onclick="togglePassword()"
-                            title="Show/hide password">👁</button>
+                <div>
+                    <div class="login-tagline">
+                        <h1>AI-Powered Interview System</h1>
+                        <p>Complete all three rounds to finish your evaluation. Each round is assessed by our
+                            intelligent systems.</p>
+                    </div>
+                    <div class="login-steps">
+                        <div class="step-item">
+                            <div class="step-num">1</div>
+                            <div class="step-text">Live HR Meeting on Jitsi</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">2</div>
+                            <div class="step-text">AI MCQ Technical Assessment</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num">3</div>
+                            <div class="step-text">AI Voice Interview (8 questions)</div>
+                        </div>
                     </div>
                 </div>
-                <button class="btn btn-primary" id="login-btn" onclick="doLogin()">🚀 Sign In</button>
+                <div class="login-left-footer">Jobs.AI · Automated Recruitment Platform · Confidential</div>
+            </div>
+            <div class="login-right">
+                <h2>Candidate Sign In</h2>
+                <p class="sub">Use the credentials sent to your email</p>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="inp-email" placeholder="your@email.com" autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label>Password <span
+                            style="color:var(--muted);font-size:.75rem;text-transform:none;letter-spacing:0">(from
+                            invitation email)</span></label>
+                    <div class="pw-wrap">
+                        <input type="password" id="inp-password" placeholder="••••••••••"
+                            autocomplete="current-password" />
+                        <button type="button" class="toggle-pw" id="toggle-pw-btn" onclick="togglePassword()"><i
+                                class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <button class="btn-login" id="login-btn" onclick="doLogin()"><i
+                        class="fa-solid fa-right-to-bracket"></i> Sign In to Portal</button>
                 <div class="err-msg" id="login-err"></div>
             </div>
         </div>
     </div>
 
-    <!-- ══════════════════ DASHBOARD ══════════════════ -->
+    <!-- ══════════ DASHBOARD ══════════ -->
     <div class="screen" id="screen-dash">
-        <div class="card">
-            <div class="dash-header">
-                <h2>👋 Welcome, <span id="dash-name"></span>!</h2>
-                <p>Role: <strong id="dash-role"></strong> &nbsp;·&nbsp; Complete all 3 rounds to finish your interview.
-                </p>
+        <div class="dash-shell">
+            <div class="dash-topbar">
+                <div class="welcome">
+                    <h2>Welcome back, <span id="dash-name"></span></h2>
+                    <p>Position: <strong id="dash-role"></strong> &nbsp;·&nbsp; Complete all 3 rounds below</p>
+                </div>
+                <div class="user-chip"><i class="fa-solid fa-user-tie"></i> Candidate</div>
             </div>
-            <div class="rounds-container">
 
+            <div class="progress-track">
+                <div class="pt-label">Interview Progress</div>
+                <div class="pt-steps">
+                    <div class="pt-step" id="pt1">
+                        <div class="pt-circle">1</div>
+                        <div class="pt-step-label">HR Meeting</div>
+                    </div>
+                    <div class="pt-line" id="ptl1"></div>
+                    <div class="pt-step" id="pt2">
+                        <div class="pt-circle">2</div>
+                        <div class="pt-step-label">MCQ Test</div>
+                    </div>
+                    <div class="pt-line" id="ptl2"></div>
+                    <div class="pt-step" id="pt3">
+                        <div class="pt-circle">3</div>
+                        <div class="pt-step-label">Voice AI</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounds-list">
                 <!-- Round 1 -->
                 <div class="round-card" id="r1-card">
-                    <div class="round-icon blue">📹</div>
-                    <div class="round-info">
-                        <h3>Round 1 — Live Jitsi Meeting</h3>
-                        <p>Join the video call with our HR team at the scheduled time.</p>
+                    <div class="round-card-top">
+                        <div class="round-icon-wrap ri-blue"><i class="fa-solid fa-video"></i></div>
+                        <div class="round-info">
+                            <h3>Round 1 — Live HR Meeting</h3>
+                            <p>Join the Jitsi video call with the HR team at the scheduled time.</p>
+                        </div>
+                        <div class="round-badge badge-avail" id="r1-badge">Scheduled</div>
                     </div>
-                    <div class="badge badge-available" id="r1-badge">Scheduled</div>
-                    <div class="full-row">
-                        <a id="r1-link" href="#" target="_blank">
-                            <button class="round-btn blue" id="r1-btn">📹 Join Jitsi Meeting</button>
-                        </a>
-                        &nbsp;
-                        <button class="round-btn blue" id="r1-done-btn" onclick="markR1Done()"
-                            style="background:rgba(34,197,94,.8);margin-left:8px">
-                            ✓ Mark Meeting Done
-                        </button>
+                    <div class="round-actions">
+                        <a id="r1-link" href="#" target="_blank"><button class="btn btn-blue" id="r1-btn"><i
+                                    class="fa-solid fa-video"></i> Join Meeting</button></a>
+                        <button class="btn btn-ghost" id="r1-done-btn" onclick="markR1Done()"><i
+                                class="fa-solid fa-check"></i> Mark Done</button>
                     </div>
                 </div>
 
                 <!-- Round 2 -->
                 <div class="round-card" id="r2-card">
-                    <div class="round-icon purple">📝</div>
-                    <div class="round-info">
-                        <h3>Round 2 — AI MCQ Assessment</h3>
-                        <p>10 technical questions. No copy-paste. One attempt only.</p>
-                        <div class="score-chip" id="r2-score" style="display:none"></div>
+                    <div class="round-card-top">
+                        <div class="round-icon-wrap ri-purple"><i class="fa-solid fa-clipboard-question"></i></div>
+                        <div class="round-info">
+                            <h3>Round 2 — AI MCQ Assessment</h3>
+                            <p>10 technical questions. No copy-paste. One attempt only.</p>
+                            <div class="round-score" id="r2-score" style="display:none"></div>
+                        </div>
+                        <div class="round-badge badge-locked" id="r2-badge">Locked</div>
                     </div>
-                    <div class="badge badge-pending" id="r2-badge">Locked</div>
-                    <div class="full-row">
-                        <button class="round-btn purple" id="r2-btn" onclick="startMCQ()" disabled>📝 Start MCQ
-                            Test</button>
+                    <div class="round-actions">
+                        <button class="btn btn-purple" id="r2-btn" onclick="startMCQ()" disabled><i
+                                class="fa-solid fa-clipboard-question"></i> Start MCQ</button>
                     </div>
                 </div>
 
                 <!-- Round 3 -->
                 <div class="round-card" id="r3-card">
-                    <div class="round-icon green">🎙️</div>
-                    <div class="round-info">
-                        <h3>Round 3 — AI Voice Interview</h3>
-                        <p>8 spoken questions. Evaluated by AI in real time.</p>
-                        <div class="score-chip" id="r3-score" style="display:none"></div>
+                    <div class="round-card-top">
+                        <div class="round-icon-wrap ri-green"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="round-info">
+                            <h3>Round 3 — AI Voice Interview</h3>
+                            <p>8 spoken questions evaluated by AI in real time.</p>
+                            <div class="round-score" id="r3-score" style="display:none"></div>
+                        </div>
+                        <div class="round-badge badge-locked" id="r3-badge">Locked</div>
                     </div>
-                    <div class="badge badge-pending" id="r3-badge">Locked</div>
-                    <div class="full-row">
-                        <button class="round-btn green-btn" id="r3-btn" onclick="startVoice()" disabled>🎙️ Start Voice
-                            Interview</button>
+                    <div class="round-actions">
+                        <button class="btn btn-green" id="r3-btn" onclick="startVoice()" disabled><i
+                                class="fa-solid fa-microphone"></i> Start Voice Interview</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- ══════════════════ MCQ SCREEN ══════════════════ -->
+    <!-- ══════════ MCQ ══════════ -->
     <div class="screen" id="screen-mcq">
-        <div class="card">
-            <div class="mcq-header">
-                <h2>📝 Round 2 — MCQ Assessment</h2>
-                <p style="color:var(--muted);font-size:.85rem;margin-top:4px">Question <span id="mcq-cur">1</span> of
-                    <span id="mcq-total">10</span>
-                </p>
-                <div class="mcq-progress-bar">
-                    <div class="mcq-progress-fill" id="mcq-progress" style="width:10%"></div>
+        <div class="mcq-shell">
+            <div class="mcq-card">
+                <div class="mcq-top">
+                    <h2><i class="fa-solid fa-clipboard-question" style="color:var(--purple)"></i> Round 2 — MCQ
+                        Assessment</h2>
+                    <div class="mcq-counter">Q <span id="mcq-cur">1</span> / <span id="mcq-total">10</span></div>
                 </div>
-            </div>
-            <div class="mcq-body">
-                <div class="mcq-q-num" id="mcq-q-num">Question 1</div>
-                <div class="mcq-question" id="mcq-q-text"></div>
-                <div class="mcq-options" id="mcq-options"></div>
-                <div class="mcq-nav">
-                    <button class="btn btn-primary" id="mcq-prev-btn" onclick="mcqPrev()"
-                        style="background:rgba(255,255,255,.07);color:var(--text)">← Previous</button>
-                    <button class="btn btn-primary" id="mcq-next-btn" onclick="mcqNext()">Next →</button>
+                <div class="mcq-prog">
+                    <div class="mcq-prog-fill" id="mcq-prog" style="width:10%"></div>
+                </div>
+                <div class="mcq-body">
+                    <div class="mcq-q-label" id="mcq-q-num">Question 1</div>
+                    <div class="mcq-q-text" id="mcq-q-text"></div>
+                    <div class="mcq-options" id="mcq-options"></div>
+                    <div class="mcq-nav">
+                        <button class="btn btn-ghost" id="mcq-prev-btn" onclick="mcqPrev()"><i
+                                class="fa-solid fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-purple" id="mcq-next-btn" onclick="mcqNext()">Next <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -783,518 +1126,364 @@
 
     <!-- MCQ Result -->
     <div class="screen" id="screen-mcq-result">
-        <div class="card">
-            <div class="mcq-result">
-                <div class="score-big" id="mcq-score-big" style="color:var(--purple)">—%</div>
-                <p>MCQ Completed! You may now proceed to the Voice Interview.</p>
-                <button class="btn btn-green" style="margin-top:24px;width:auto;padding:12px 32px"
-                    onclick="showDash()">Continue to Dashboard →</button>
+        <div class="mcq-shell">
+            <div class="mcq-card">
+                <div class="result-center">
+                    <div class="score-ring" id="mcq-score-big">—%</div>
+                    <p>MCQ Assessment Complete! You may now proceed to the Voice Interview.</p>
+                    <button class="btn btn-green" onclick="showDash()">Go to Dashboard <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- ══════════════════ VOICE SCREEN ══════════════════ -->
+    <!-- ══════════ VOICE ══════════ -->
     <div class="screen" id="screen-voice">
-        <div class="card">
-            <div class="voice-section">
-                <h2>🎙️ Round 3 — AI Voice Interview</h2>
-                <p class="sub">Answer each question verbally. 3 bad answers = automatic fail.</p>
-
-                <div class="voice-q-card">
-                    <div class="voice-q-num" id="v-q-num">Question 1 of 8</div>
-                    <div class="voice-q-text" id="v-q-text">Loading question...</div>
+        <div class="voice-shell">
+            <div class="voice-card">
+                <div class="voice-header">
+                    <i class="fa-solid fa-microphone" style="color:var(--green);font-size:1.1rem"></i>
+                    <h2>Round 3 — AI Voice Interview</h2>
                 </div>
-
-                <!-- Strikes -->
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-                    <span style="font-size:.82rem;color:var(--muted)">Strikes:</span>
-                    <div class="strike-bar">
-                        <div class="strike-dot" id="s0"></div>
-                        <div class="strike-dot" id="s1"></div>
-                        <div class="strike-dot" id="s2"></div>
+                <div class="v-q-tag" id="v-q-num">Question 1 of 8</div>
+                <div class="v-q-text" id="v-q-text">Loading question…</div>
+                <div class="strikes-row">
+                    <span class="strikes-label">Strikes:</span>
+                    <div class="strike-dots">
+                        <div class="sdot" id="s0"></div>
+                        <div class="sdot" id="s1"></div>
+                        <div class="sdot" id="s2"></div>
                     </div>
+                    <span style="font-size:.72rem;color:var(--muted)">(3 = auto-fail)</span>
                 </div>
-
-                <div id="transcript-box">Your spoken answer will appear here…</div>
-
+                <div class="transcript-box" id="transcript-box">Your spoken answer will appear here…</div>
                 <div class="mic-center">
-                    <button id="mic-btn" onclick="toggleMic()">🎤</button>
+                    <button id="mic-btn" onclick="toggleMic()"><i class="fa-solid fa-microphone"></i></button>
                     <div class="mic-label" id="mic-label">Tap to speak</div>
                 </div>
-
-                <div class="feedback-box" id="feedback-box" style="display:none"></div>
-
+                <div class="feedback-box" id="feedback-box"></div>
                 <button class="btn btn-green" id="v-submit-btn" onclick="submitVoiceAnswer()" disabled
-                    style="margin-top:8px">
-                    Submit Answer →
-                </button>
+                    style="width:100%;justify-content:center">Submit Answer <i
+                        class="fa-solid fa-arrow-right"></i></button>
             </div>
         </div>
     </div>
 
     <!-- Voice Result -->
     <div class="screen" id="screen-voice-result">
-        <div class="card">
-            <div class="voice-result">
-                <div class="result-emoji" id="vr-emoji">🎉</div>
-                <h3 id="vr-title">Analysis complete</h3>
-                <p id="vr-msg"></p>
-                <p style="color:var(--muted);margin-top:12px;font-size:.85rem">All rounds complete. You'll receive an
-                    email with the outcome shortly.</p>
+        <div class="voice-shell">
+            <div class="voice-card">
+                <div class="voice-result">
+                    <div class="vr-icon" id="vr-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="vr-title" id="vr-title">Analysis Complete</div>
+                    <p class="vr-msg" id="vr-msg"></p>
+                    <p style="color:var(--muted);margin-top:12px;font-size:.82rem">All rounds complete. You'll receive
+                        an email with the outcome shortly.</p>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // ══════════════════════════════════════════════════════
-        // BACKEND URL — update this to your deployed backend URL
-        // Example: 'https://your-backend.railway.app'
-        //          'https://your-backend.render.com'
-        // ══════════════════════════════════════════════════════
         const BACKEND_URL = 'http://localhost:8000';
 
-        // ────── State ──────
         let STATE = {
             token: '', email: '', candidateName: '', role: '', company: '',
             examStage: 'pending', jitsiLink: '',
             mcqQuestions: [], mcqAnswers: {}, mcqIdx: 0,
             voiceQuestions: [], voiceIdx: 0, voiceScores: [], voiceTranscript: [],
-            strikes: 0,
+            strikes: 0
         };
-        let recognition = null, isRecording = false;
-        let warnCount = 0;
+        let recognition = null, isRecording = false, warnCount = 0;
 
-        // ────── Show / hide password ──────
+        // Password toggle
         function togglePassword() {
-            const inp = document.getElementById('inp-password');
-            const btn = document.getElementById('toggle-pw-btn');
-            if (inp.type === 'password') {
-                inp.type = 'text';
-                btn.textContent = '🙈';
-            } else {
-                inp.type = 'password';
-                btn.textContent = '👁';
-            }
+            const i = document.getElementById('inp-password'), b = document.getElementById('toggle-pw-btn');
+            if (i.type === 'password') { i.type = 'text'; b.innerHTML = '<i class="fa-solid fa-eye-slash"></i>'; }
+            else { i.type = 'password'; b.innerHTML = '<i class="fa-solid fa-eye"></i>'; }
         }
 
-        // ────── Anti-Cheat ──────
-        // Allow all normal interactions inside input fields
+        // Anti-cheat
         document.addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
         document.addEventListener('copy', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
         document.addEventListener('cut', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
         document.addEventListener('paste', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
-        document.addEventListener('selectstart', e => {
-            if (e.target.tagName === 'INPUT') return;
-            e.preventDefault();
-        });
         document.addEventListener('keydown', e => {
             if (e.target.tagName === 'INPUT') return;
-            const blocked = ['c', 'v', 'x', 'u', 's', 'a'];
-            if ((e.ctrlKey || e.metaKey) && blocked.includes(e.key.toLowerCase())) {
-                e.preventDefault();
-                triggerWarn('Keyboard shortcut blocked.');
-            }
+            if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'a'].includes(e.key.toLowerCase())) e.preventDefault();
         });
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && STATE.examStage !== 'pending' && STATE.examStage !== 'round1') {
-                warnCount++;
-                triggerWarn(`Tab-switch detected (${warnCount}). This is logged.`);
+                warnCount++; triggerWarn(`Tab-switch detected (${warnCount}). This is logged.`);
             }
         });
-
         function triggerWarn(msg) {
             document.getElementById('warn-msg').textContent = msg;
-            document.getElementById('warn-count').textContent = `⚠️ Warning ${warnCount}`;
             document.getElementById('anticheat-warn').classList.add('show');
         }
-        function closeWarn() {
-            document.getElementById('anticheat-warn').classList.remove('show');
-        }
+        function closeWarn() { document.getElementById('anticheat-warn').classList.remove('show'); }
 
-        // ────── Routing ──────
+        // Screen routing
         function show(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
         }
 
-        // ────── Init: read token from URL ──────
+        // Init
         window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(location.search);
-            STATE.token = params.get('token') || '';
+            const p = new URLSearchParams(location.search);
+            STATE.token = p.get('token') || '';
             if (!STATE.token) {
-                document.getElementById('login-err').textContent = 'No interview token found. Please use the link from your email.';
+                const e = document.getElementById('login-err');
+                e.textContent = 'No interview token found. Please use the link from your invitation email.';
+                e.classList.add('show');
             }
         });
 
-        // ────── Login ──────
+        // Login
         async function doLogin() {
             const email = document.getElementById('inp-email').value.trim();
             const password = document.getElementById('inp-password').value;
             const errEl = document.getElementById('login-err');
             const btn = document.getElementById('login-btn');
-            errEl.textContent = '';
-
-            if (!email || !password) { errEl.textContent = 'Please enter email and password.'; return; }
-            if (!STATE.token) { errEl.textContent = 'Missing interview token. Use the link from your email.'; return; }
-
+            errEl.textContent = ''; errEl.classList.remove('show');
+            if (!email || !password) { errEl.textContent = 'Please enter your email and password.'; errEl.classList.add('show'); return; }
+            if (!STATE.token) { errEl.textContent = 'Missing interview token. Use the link from your email.'; errEl.classList.add('show'); return; }
             btn.disabled = true;
-            btn.textContent = 'Signing in…';
-
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in…';
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/portal-login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password, token: STATE.token })
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Login failed');
-
-                STATE.email = data.email;
-                STATE.candidateName = data.candidate_name;
-                STATE.role = data.role;
-                STATE.company = data.company;
-                STATE.examStage = data.exam_stage;
-                STATE.jitsiLink = data.jitsi_link;
-
-                renderDashboard(data);
-                show('screen-dash');
+                STATE.email = data.email; STATE.candidateName = data.candidate_name;
+                STATE.role = data.role; STATE.company = data.company;
+                STATE.examStage = data.exam_stage; STATE.jitsiLink = data.jitsi_link;
+                renderDashboard(data); show('screen-dash');
             } catch (e) {
-                errEl.textContent = e.message;
+                errEl.textContent = e.message; errEl.classList.add('show');
                 btn.disabled = false;
-                btn.textContent = '🚀 Sign In';
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal';
             }
         }
 
-        // ────── Dashboard ──────
+        // Dashboard
         function renderDashboard(data) {
             document.getElementById('dash-name').textContent = data.candidate_name;
             document.getElementById('dash-role').textContent = data.role;
-
+            const r1 = document.getElementById('r1-link');
+            if (data.jitsi_link) r1.href = data.jitsi_link; else r1.style.display = 'none';
             const stage = data.exam_stage;
-
-            const r1Link = document.getElementById('r1-link');
-            if (data.jitsi_link) r1Link.href = data.jitsi_link;
-            else r1Link.style.display = 'none';
-
-            if (['round2', 'round3', 'completed'].includes(stage)) {
-                setRoundDone('r1');
-                document.getElementById('r1-done-btn').style.display = 'none';
-            }
-
-            if (['round2', 'round3', 'completed'].includes(stage)) {
-                unlockRound('r2');
-            }
+            if (['round2', 'round3', 'completed'].includes(stage)) { setRoundDone('r1'); document.getElementById('r1-done-btn').style.display = 'none'; }
+            if (['round2', 'round3', 'completed'].includes(stage)) unlockRound('r2');
             if (['round3', 'completed'].includes(stage)) {
                 setRoundDone('r2');
-                const pct = data.mcq_score_pct || 0;
-                const sc2 = document.getElementById('r2-score');
-                sc2.textContent = `Score: ${pct.toFixed(1)}%`;
-                sc2.style.display = 'block';
+                const sc = document.getElementById('r2-score');
+                sc.textContent = `Score: ${(data.mcq_score_pct || 0).toFixed(1)}%`; sc.style.display = 'block';
             }
-
-            if (stage === 'round3') {
-                unlockRound('r3');
-            }
+            if (stage === 'round3') unlockRound('r3');
             if (stage === 'completed') {
                 setRoundDone('r3');
-                const sc3 = document.getElementById('r3-score');
-                sc3.textContent = `Score: ${(data.voice_score || 0).toFixed(1)}/10`;
-                sc3.style.display = 'block';
+                const sc = document.getElementById('r3-score');
+                sc.textContent = `Score: ${(data.voice_score || 0).toFixed(1)}/10`; sc.style.display = 'block';
                 unlockRound('r3');
             }
+            updateProgressTrack(stage);
+        }
+
+        function updateProgressTrack(stage) {
+            const steps = ['round1', 'round2', 'round3', 'completed'];
+            const idx = steps.indexOf(stage);
+            if (idx >= 1) { document.getElementById('pt1').classList.add('done'); document.getElementById('ptl1').classList.add('done'); }
+            if (idx >= 2) { document.getElementById('pt2').classList.add('done'); document.getElementById('ptl2').classList.add('done'); }
+            if (idx >= 3) document.getElementById('pt3').classList.add('done');
+            const activeMap = { round1: 'pt1', round2: 'pt2', round3: 'pt3' };
+            if (activeMap[stage]) document.getElementById(activeMap[stage]).classList.add('active');
         }
 
         function setRoundDone(r) {
-            const card = document.getElementById(`${r}-card`);
-            card.className = 'round-card completed';
-            const badge = document.getElementById(`${r}-badge`);
-            badge.className = 'badge badge-done';
-            badge.textContent = '✓ Done';
-            const btn = document.getElementById(`${r}-btn`);
-            if (btn) btn.disabled = true;
+            document.getElementById(`${r}-card`).className = 'round-card completed';
+            const b = document.getElementById(`${r}-badge`); b.className = 'round-badge badge-done'; b.textContent = '✓ Done';
+            const btn = document.getElementById(`${r}-btn`); if (btn) btn.disabled = true;
         }
-
         function unlockRound(r) {
-            const card = document.getElementById(`${r}-card`);
-            card.className = 'round-card available';
-            const badge = document.getElementById(`${r}-badge`);
-            badge.className = 'badge badge-available';
-            badge.textContent = 'Available';
-            const btn = document.getElementById(`${r}-btn`);
-            if (btn) btn.disabled = false;
+            document.getElementById(`${r}-card`).className = 'round-card available';
+            const b = document.getElementById(`${r}-badge`); b.className = 'round-badge badge-avail'; b.textContent = 'Available';
+            const btn = document.getElementById(`${r}-btn`); if (btn) btn.disabled = false;
         }
-
         function markR1Done() {
-            STATE.examStage = 'round2';
-            setRoundDone('r1');
-            unlockRound('r2');
+            STATE.examStage = 'round2'; setRoundDone('r1'); unlockRound('r2');
             document.getElementById('r1-done-btn').style.display = 'none';
-            document.getElementById('r2-badge').textContent = 'Available';
+            updateProgressTrack('round2');
         }
-
         function showDash() {
             show('screen-dash');
-            if (STATE.examStage === 'completed' || STATE.examStage === 'round3') {
-                setRoundDone('r2');
-                unlockRound('r3');
-            }
+            if (['completed', 'round3'].includes(STATE.examStage)) { setRoundDone('r2'); unlockRound('r3'); }
         }
 
-        // ────── MCQ — Round 2 ──────
+        // MCQ
         async function startMCQ() {
             show('screen-mcq');
             document.getElementById('mcq-next-btn').disabled = true;
-            document.getElementById('mcq-next-btn').textContent = 'Loading…';
-
+            document.getElementById('mcq-next-btn').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading…';
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/mcq/start/${STATE.token}`);
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Failed to load MCQ');
-
-                STATE.mcqQuestions = data.questions;
-                STATE.mcqAnswers = {};
-                STATE.mcqIdx = 0;
-                STATE.examStage = 'round2';
-
+                STATE.mcqQuestions = data.questions; STATE.mcqAnswers = {}; STATE.mcqIdx = 0; STATE.examStage = 'round2';
                 document.getElementById('mcq-total').textContent = data.questions.length;
                 document.getElementById('mcq-next-btn').disabled = false;
-                document.getElementById('mcq-next-btn').textContent = 'Next →';
-                renderMCQQuestion();
-            } catch (e) {
-                alert('Error loading MCQ: ' + e.message);
-                show('screen-dash');
-            }
+                document.getElementById('mcq-next-btn').innerHTML = 'Next <i class="fa-solid fa-arrow-right"></i>';
+                renderMCQQ();
+            } catch (e) { alert('Error loading MCQ: ' + e.message); show('screen-dash'); }
         }
-
-        function renderMCQQuestion() {
-            const q = STATE.mcqQuestions[STATE.mcqIdx];
-            const total = STATE.mcqQuestions.length;
-            const cur = STATE.mcqIdx + 1;
-
+        function renderMCQQ() {
+            const q = STATE.mcqQuestions[STATE.mcqIdx], total = STATE.mcqQuestions.length, cur = STATE.mcqIdx + 1;
             document.getElementById('mcq-cur').textContent = cur;
             document.getElementById('mcq-q-num').textContent = `Question ${cur}`;
             document.getElementById('mcq-q-text').textContent = q.question;
-            document.getElementById('mcq-progress').style.width = `${(cur / total) * 100}%`;
-
-            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('mcq-prog').style.width = `${(cur / total) * 100}%`;
             const opts = document.getElementById('mcq-options');
             opts.innerHTML = '';
-            q.options.forEach((opt, i) => {
-                const div = document.createElement('div');
-                div.className = 'mcq-option' + (STATE.mcqAnswers[q.id] === i ? ' selected' : '');
-                div.onclick = () => selectOption(q.id, i, div);
-                div.innerHTML = `
-        <div class="mcq-option-letter">${letters[i]}</div>
-        <span>${opt}</span>
-      `;
-                opts.appendChild(div);
+            ['A', 'B', 'C', 'D'].forEach((l, i) => {
+                const d = document.createElement('div');
+                d.className = 'mcq-opt' + (STATE.mcqAnswers[q.id] === i ? ' selected' : '');
+                d.onclick = () => selectOpt(q.id, i, d);
+                d.innerHTML = `<div class="opt-letter">${l}</div><div class="opt-text">${q.options[i]}</div>`;
+                opts.appendChild(d);
             });
-
             document.getElementById('mcq-prev-btn').style.visibility = STATE.mcqIdx === 0 ? 'hidden' : 'visible';
             const isLast = STATE.mcqIdx === total - 1;
-            document.getElementById('mcq-next-btn').textContent = isLast ? '✅ Submit Test' : 'Next →';
+            document.getElementById('mcq-next-btn').innerHTML = isLast ? 'Submit Test <i class="fa-solid fa-check"></i>' : 'Next <i class="fa-solid fa-arrow-right"></i>';
         }
-
-        function selectOption(qId, optIdx, el) {
-            STATE.mcqAnswers[qId] = optIdx;
-            document.querySelectorAll('.mcq-option').forEach(d => d.classList.remove('selected'));
+        function selectOpt(qId, i, el) {
+            STATE.mcqAnswers[qId] = i;
+            document.querySelectorAll('.mcq-opt').forEach(d => d.classList.remove('selected'));
             el.classList.add('selected');
-            el.querySelector('.mcq-option-letter').style.background = 'var(--purple)';
-            el.querySelector('.mcq-option-letter').style.color = '#fff';
         }
-
-        function mcqPrev() {
-            if (STATE.mcqIdx > 0) { STATE.mcqIdx--; renderMCQQuestion(); }
-        }
-
+        function mcqPrev() { if (STATE.mcqIdx > 0) { STATE.mcqIdx--; renderMCQQ(); } }
         async function mcqNext() {
             const isLast = STATE.mcqIdx === STATE.mcqQuestions.length - 1;
-            if (!isLast) {
-                STATE.mcqIdx++;
-                renderMCQQuestion();
-                return;
-            }
-
+            if (!isLast) { STATE.mcqIdx++; renderMCQQ(); return; }
             const btn = document.getElementById('mcq-next-btn');
-            btn.disabled = true;
-            btn.textContent = 'Submitting…';
-
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting…';
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/mcq/submit/${STATE.token}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ answers: STATE.mcqAnswers })
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Submission failed');
-
                 const pct = data.mcq_score_pct || 0;
-                document.getElementById('mcq-score-big').textContent = `${pct.toFixed(1)}%`;
-                document.getElementById('mcq-score-big').style.color = pct >= 50 ? 'var(--green)' : 'var(--red)';
-
-                STATE.examStage = 'round3';
-                show('screen-mcq-result');
-            } catch (e) {
-                alert('Submit error: ' + e.message);
-                btn.disabled = false;
-                btn.textContent = '✅ Submit Test';
-            }
+                const el = document.getElementById('mcq-score-big');
+                el.textContent = `${pct.toFixed(1)}%`;
+                el.style.color = pct >= 50 ? 'var(--green)' : 'var(--red)';
+                STATE.examStage = 'round3'; show('screen-mcq-result');
+            } catch (e) { alert('Submit error: ' + e.message); btn.disabled = false; btn.innerHTML = 'Submit Test <i class="fa-solid fa-check"></i>'; }
         }
 
-        // ────── Voice — Round 3 ──────
+        // Voice
         async function startVoice() {
             show('screen-voice');
             document.getElementById('v-submit-btn').disabled = true;
-            document.getElementById('v-submit-btn').textContent = 'Loading…';
             document.getElementById('v-q-text').textContent = 'Generating questions…';
-
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/start/${STATE.token}`, { method: 'POST' });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail || 'Failed to start voice interview');
-
-                STATE.voiceQuestions = data.questions;
-                STATE.voiceIdx = 0;
-                STATE.voiceScores = [];
-                STATE.voiceTranscript = [];
-                STATE.strikes = 0;
-
-                renderVoiceQuestion();
-                document.getElementById('v-submit-btn').disabled = false;
-                document.getElementById('v-submit-btn').textContent = 'Submit Answer →';
-            } catch (e) {
-                alert('Error: ' + e.message);
-                show('screen-dash');
-            }
+                STATE.voiceQuestions = data.questions; STATE.voiceIdx = 0;
+                STATE.voiceScores = []; STATE.voiceTranscript = []; STATE.strikes = 0;
+                renderVQ(); document.getElementById('v-submit-btn').disabled = false;
+            } catch (e) { alert('Error: ' + e.message); show('screen-dash'); }
         }
-
-        function renderVoiceQuestion() {
+        function renderVQ() {
             const q = STATE.voiceQuestions[STATE.voiceIdx];
             document.getElementById('v-q-num').textContent = `Question ${STATE.voiceIdx + 1} of ${STATE.voiceQuestions.length}`;
             document.getElementById('v-q-text').textContent = typeof q === 'string' ? q : (q.question || q);
-            document.getElementById('transcript-box').textContent = 'Your spoken answer will appear here…';
+            const tb = document.getElementById('transcript-box');
+            tb.textContent = 'Your spoken answer will appear here…'; tb.classList.remove('has-text');
             document.getElementById('feedback-box').style.display = 'none';
             document.getElementById('v-submit-btn').disabled = false;
+            document.getElementById('v-submit-btn').innerHTML = 'Submit Answer <i class="fa-solid fa-arrow-right"></i>';
             if (isRecording) toggleMic();
         }
-
-        // ── Web Speech API ──
         function toggleMic() {
             if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-                alert('Your browser does not support voice recognition. Please use Chrome.');
-                return;
+                alert('Voice recognition requires Chrome or Edge.'); return;
             }
-            if (isRecording) {
-                recognition.stop();
-                return;
-            }
+            if (isRecording) { recognition.stop(); return; }
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SR();
-            recognition.lang = 'en-US';
-            recognition.continuous = true;
-            recognition.interimResults = true;
-
+            recognition = new SR(); recognition.lang = 'en-US'; recognition.continuous = true; recognition.interimResults = true;
             recognition.onstart = () => {
                 isRecording = true;
                 document.getElementById('mic-btn').classList.add('recording');
-                document.getElementById('mic-btn').textContent = '⏹';
+                document.getElementById('mic-btn').innerHTML = '<i class="fa-solid fa-stop"></i>';
                 document.getElementById('mic-label').textContent = 'Recording… tap to stop';
             };
-            recognition.onresult = (e) => {
-                let transcript = '';
-                for (let i = e.resultIndex; i < e.results.length; i++) {
-                    transcript += e.results[i][0].transcript;
-                }
-                document.getElementById('transcript-box').textContent = transcript;
+            recognition.onresult = e => {
+                let t = ''; for (let i = e.resultIndex; i < e.results.length; i++)t += e.results[i][0].transcript;
+                const tb = document.getElementById('transcript-box'); tb.textContent = t; tb.classList.add('has-text');
             };
             recognition.onend = () => {
                 isRecording = false;
                 document.getElementById('mic-btn').classList.remove('recording');
-                document.getElementById('mic-btn').textContent = '🎤';
+                document.getElementById('mic-btn').innerHTML = '<i class="fa-solid fa-microphone"></i>';
                 document.getElementById('mic-label').textContent = 'Tap to speak again';
             };
-            recognition.onerror = (e) => {
+            recognition.onerror = () => {
                 isRecording = false;
                 document.getElementById('mic-btn').classList.remove('recording');
-                document.getElementById('mic-btn').textContent = '🎤';
+                document.getElementById('mic-btn').innerHTML = '<i class="fa-solid fa-microphone"></i>';
             };
             recognition.start();
         }
-
         async function submitVoiceAnswer() {
             const answer = document.getElementById('transcript-box').textContent.trim();
-            if (!answer || answer === 'Your spoken answer will appear here…') {
-                alert('Please record your answer first.'); return;
-            }
+            if (!answer || answer === 'Your spoken answer will appear here…') { alert('Please record your answer first.'); return; }
             const btn = document.getElementById('v-submit-btn');
-            btn.disabled = true;
-            btn.textContent = 'Evaluating…';
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Evaluating…';
             if (isRecording) toggleMic();
-
             const q = STATE.voiceQuestions[STATE.voiceIdx];
             const questionText = typeof q === 'string' ? q : (q.question || q);
-
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/answer/${STATE.token}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ question_id: STATE.voiceIdx, question: questionText, answer, ideal_points: [] })
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.detail);
-
-                const score = data.score || 0;
-                STATE.voiceScores.push(score);
-                STATE.voiceTranscript.push({ question: questionText, answer, score });
-
+                STATE.voiceScores.push(data.score || 0);
+                STATE.voiceTranscript.push({ question: questionText, answer, score: data.score || 0 });
                 if (data.is_strike) {
                     STATE.strikes++;
                     const dot = document.getElementById(`s${STATE.strikes - 1}`);
-                    if (dot) { dot.classList.add('hit'); }
+                    if (dot) dot.classList.add('hit');
                 }
-
                 const fb = document.getElementById('feedback-box');
-                fb.style.display = 'block';
-                fb.textContent = data.feedback || 'Answer recorded.';
-
-                if (STATE.strikes >= 3) {
-                    await completeVoice(false);
-                    return;
-                }
-
+                fb.style.display = 'block'; fb.textContent = data.feedback || 'Answer recorded.';
+                if (STATE.strikes >= 3) { await completeVoice(); return; }
                 if (STATE.voiceIdx < STATE.voiceQuestions.length - 1) {
-                    STATE.voiceIdx++;
-                    setTimeout(() => renderVoiceQuestion(), 1500);
-                    btn.textContent = 'Next Question…';
-                } else {
-                    await completeVoice();
-                }
-            } catch (e) {
-                alert('Error: ' + e.message);
-                btn.disabled = false;
-                btn.textContent = 'Submit Answer →';
-            }
+                    STATE.voiceIdx++; btn.innerHTML = 'Next Question…'; setTimeout(() => renderVQ(), 1500);
+                } else { await completeVoice(); }
+            } catch (e) { alert('Error: ' + e.message); btn.disabled = false; btn.innerHTML = 'Submit Answer <i class="fa-solid fa-arrow-right"></i>'; }
         }
-
         async function completeVoice() {
             try {
                 const res = await fetch(`${BACKEND_URL}/api/interview/complete/${STATE.token}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ scores: STATE.voiceScores, transcript: STATE.voiceTranscript })
                 });
                 const data = await res.json();
-
-                document.getElementById('vr-emoji').textContent = data.passed ? '🎉' : '😔';
-                document.getElementById('vr-title').textContent = data.passed ? 'Voice Interview Passed!' : 'Voice Interview Complete';
-                document.getElementById('vr-msg').textContent =
-                    `Score: ${data.average_score}/10. ${data.message}`;
-
-                STATE.examStage = 'completed';
-                show('screen-voice-result');
-            } catch (e) {
-                alert('Completion error: ' + e.message);
-            }
+                const icon = document.getElementById('vr-icon');
+                icon.className = 'vr-icon ' + (data.passed ? 'pass' : 'fail');
+                icon.innerHTML = data.passed ? '<i class="fa-solid fa-trophy"></i>' : '<i class="fa-solid fa-circle-xmark"></i>';
+                document.getElementById('vr-title').textContent = data.passed ? 'Voice Interview Passed!' : 'Interview Complete';
+                document.getElementById('vr-msg').textContent = `Score: ${data.average_score}/10. ${data.message}`;
+                STATE.examStage = 'completed'; show('screen-voice-result');
+            } catch (e) { alert('Completion error: ' + e.message); }
         }
     </script>
 </body>
