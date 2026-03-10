@@ -1244,7 +1244,7 @@
         // Login
         async function doLogin() {
             const email = document.getElementById('inp-email').value.trim();
-            const password = document.getElementById('inp-password').value;
+            const password = document.getElementById('inp-password').value.trim();
             const errEl = document.getElementById('login-err');
             const btn = document.getElementById('login-btn');
             errEl.textContent = ''; errEl.classList.remove('show');
@@ -1267,6 +1267,19 @@
                 errEl.textContent = e.message; errEl.classList.add('show');
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal';
+            }
+        }
+
+        // Toggle Password
+        function togglePassword() {
+            const inp = document.getElementById('inp-password');
+            const btn = document.getElementById('toggle-pw-btn');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+            } else {
+                inp.type = 'password';
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i>';
             }
         }
 
